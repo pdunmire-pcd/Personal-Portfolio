@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paris Allkurti - UI/UX Designer & Developer</title>
+    <link rel="icon" type="image/png" href="images/android-chrome-512x512.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FAF7F0;
+            --blush: #D4A5A5;
+            --clay: #C8A882;
+            --chocolate: #5C4033;
+            --pink: #C89B9B;
+            --text: #1a1a1a;
+            --text-muted: #6a5f5f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(250, 247, 240, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(212, 165, 165, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--chocolate);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--pink);
+        }
+
+        body {
+            padding-top: 80px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            right: 5%;
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, var(--blush) 0%, var(--clay) 100%);
+            border-radius: 50%;
+            opacity: 0.1;
+            filter: blur(80px);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -30px) scale(1.1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.2s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-tag {
+            font-size: 0.875rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--blush);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .hero h1 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--chocolate);
+        }
+
+        .hero h1 span {
+            font-style: italic;
+            color: var(--pink);
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--chocolate);
+            color: var(--cream);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--chocolate);
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: var(--chocolate);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(92, 64, 51, 0.2);
+        }
+
+        /* About Section */
+        .about {
+            padding: 8rem 0;
+            background: white;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--blush);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            color: var(--chocolate);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .about-text {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            line-height: 1.9;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .skill-category h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.25rem;
+            color: var(--chocolate);
+            margin-bottom: 0.75rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            padding: 0.5rem 1rem;
+            background: var(--cream);
+            border-radius: 25px;
+            font-size: 0.875rem;
+            color: var(--text);
+            border: 1px solid #e0e0e0;
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 8rem 0;
+            background: var(--cream);
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 4rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, var(--blush) 0%, var(--clay) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fraunces', serif;
+            font-size: 2rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .project-content {
+            padding: 3rem;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .project-meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .project-meta-label {
+            font-weight: 700;
+            color: var(--blush);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.75rem;
+        }
+
+        .project-title {
+            font-family: 'Fraunces', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--chocolate);
+        }
+
+        .project-description {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+        }
+
+        .project-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .project-section h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            color: var(--chocolate);
+            margin-bottom: 1rem;
+        }
+
+        .project-section p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .project-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .project-section li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .project-section li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--pink);
+            font-weight: bold;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(212, 165, 165, 0.1) 0%, rgba(200, 168, 130, 0.1) 100%);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-style: italic;
+            margin: 1.5rem 0;
+            border: 2px dashed rgba(212, 165, 165, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-placeholder::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4A5A5' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .image-placeholder-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .image-placeholder-text {
+            position: relative;
+            z-index: 1;
+            font-size: 0.95rem;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .process-step {
+            background: var(--cream);
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--pink);
+        }
+
+        .process-number {
+            font-family: 'Fraunces', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--pink);
+            margin-bottom: 0.5rem;
+        }
+
+        .process-step h4 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--chocolate);
+        }
+
+        .process-step p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 8rem 0;
+            background: var(--chocolate);
+            color: var(--cream);
+        }
+
+        .contact .section-label {
+            color: var(--blush);
+        }
+
+        .contact .section-title {
+            color: var(--cream);
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 3rem 0;
+        }
+
+        .contact-text {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            color: rgba(250, 247, 240, 0.8);
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 1.125rem;
+            padding-bottom: 0.25rem;
+            border-bottom: 2px solid var(--blush);
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            color: var(--blush);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .nav-links a {
+                font-size: 0.875rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-image {
+                height: 300px;
+            }
+
+            .project-content {
+                padding: 2rem 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .fade-in.animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">PA</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Work</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-tag">UI/UX Designer & Developer</div>
+                <h1>Creating thoughtful <span>digital experiences</span> with purpose</h1>
+                <p class="hero-description">
+                    I'm Paris Allkurti, a designer and developer focused on crafting user-centered interfaces that balance aesthetics with functionality. Currently pursuing Software Development at Green River College.
+                </p>
+                <a href="#projects" class="cta-button">View My Work</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-label">About Me</div>
+            <h2 class="section-title">Bridging design and development</h2>
+            
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>
+                        I bring a unique perspective to UI/UX design through my dual expertise in visual design and full-stack development. This allows me to create designs that aren't just beautiful—they're technically sound and implementable.
+                    </p>
+                    <p>
+                        My approach combines user research, thoughtful interaction design, and a deep understanding of web technologies to build experiences that truly work for the people using them.
+                    </p>
+                </div>
+                
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>Design</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">Wireframing</span>
+                            <span class="skill-tag">Prototyping</span>
+                            <span class="skill-tag">User Research</span>
+                            <span class="skill-tag">Visual Design</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h3>Development</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">HTML/CSS</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Next.js</span>
+                            <span class="skill-tag">Responsive Design</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h3>Tools</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Git & GitHub</span>
+                            <span class="skill-tag">VS Code</span>
+                            <span class="skill-tag">Canva</span>
+                            <span class="skill-tag">Netlify/Vercel</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <div class="section-label">Selected Work</div>
+            <h2 class="section-title">Case Studies</h2>
+
+            <!-- Project 1: Personal Portfolio -->
+            <article class="project-card fade-in">
+                <div class="project-image">
+                    [Add Portfolio Screenshot Here]
+                </div>
+                <div class="project-content">
+                    <div class="project-meta">
+                        <div class="project-meta-item">
+                            <span class="project-meta-label">Role</span>
+                            <span>UI/UX Designer, Developer</span>
+                        </div>
+                        <div class="project-meta-item">
+                            <span class="project-meta-label">Timeline</span>
+                            <span>2025</span>
+                        </div>
+                        <div class="project-meta-item">
+                            <span class="project-meta-label">Type</span>
+                            <span>Personal Portfolio</span>
+                        </div>
+                    </div>
+
+                    <h3 class="project-title">Personal Portfolio Website</h3>
+                    <p class="project-description">
+                        A clean, professional portfolio website designed to present my skills and experience to potential employers and clients in the tech industry.
+                    </p>
+
+                    <div class="project-section">
+                        <h3>The Challenge</h3>
+                        <p>
+                            I needed a digital presence that would effectively communicate my technical capabilities and professional background while standing out in a competitive job market. The site had to be both visually appealing and highly functional, showcasing my design sensibilities while demonstrating my development skills.
+                        </p>
+                    </div>
+
+                    <div class="project-section">
+                        <h3>Design Process</h3>
+                        <div class="process-grid">
+                            <div class="process-step">
+                                <div class="process-number">01</div>
+                                <h4>Research</h4>
+                                <p>Analyzed portfolio sites of successful designers and developers to identify effective patterns and common pitfalls.</p>
+                            </div>
+                            <div class="process-step">
+                                <div class="process-number">02</div>
+                                <h4>Information Architecture</h4>
+                                <p>Organized content hierarchy to guide visitors through my background, education, skills, and experience logically.</p>
+                            </div>
+                            <div class="process-step">
+                                <div class="process-number">03</div>
+                                <h4>Visual Design</h4>
+                                <p>Created a clean, professional aesthetic with careful attention to typography, spacing, and layout to ensure readability.</p>
+                            </div>
+                            <div class="process-step">
+                                <div class="process-number">04</div>
+                                <h4>Development</h4>
+                                <p>Built with semantic HTML and custom CSS, ensuring accessibility, responsiveness, and optimal performance.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="image-placeholder">
+                        <div class="image-placeholder-icon">🖼️</div>
+                        <div class="image-placeholder-text">Add portfolio homepage screenshot here</div>
+                    </div>
+
+                    <div class="project-section">
+                        <h3>Key Design Decisions</h3>
+                        <ul>
+                            <li><strong>Two-column layout:</strong> Created clear visual hierarchy while maximizing space efficiency for dense professional content</li>
+                            <li><strong>Minimal color palette:</strong> Used restraint with color to maintain professionalism while adding visual interest through typography and spacing</li>
+                            <li><strong>Tabular organization:</strong> Implemented table-based layouts for contact information and coursework to improve scannability</li>
+                            <li><strong>Responsive typography:</strong> Ensured readability across devices with properly sized text and adequate line spacing</li>
+                        </ul>
+                    </div>
+
+                    <div class="image-placeholder">
+                        <div class="image-placeholder-icon">📱</div>
+                        <div class="image-placeholder-text">Add mobile responsive view screenshots here</div>
+                    </div>
+
+                    <div class="project-section">
+                        <h3>Outcome</h3>
+                        <p>
+                            The portfolio website successfully presents a professional online presence that highlights my educational background, technical skills, and work experience. The clean design and organized structure make it easy for recruiters and hiring managers to quickly assess my qualifications and background.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Project 2: The Prepared Birth -->
+            <article class="project-card fade-in">
+                <div class="project-image" style="background: linear-gradient(135deg, #D4A5A5 0%, #C89B9B 100%);">
+                    [Add The Prepared Birth Screenshot Here]
+                </div>
+                <div class="project-content">
+                    <div class="project-meta">
+                        <div class="project-meta-item">
+                            <span class="project-meta-label">Role</span>
+                            <span>Web Designer, Developer</span>
+                        </div>
+                        <div class="project-meta-item">
+                            <span class="project-meta-label">Timeline</span>
+                            <span>2024-2025</span>
+                        </div>
+                        <div class="project-meta-item">
+                            <span class="project-meta-label">Type</span>
+                            <span>Client Website</span>
+                        </div>
+                    </div>
+
+                    <h3 class="project-title">The Prepared Birth</h3>
+                    <p class="project-description">
+                        A comprehensive website redesign and content strategy for a birth services business, focusing on repositioning services and improving user journey for expectant parents.
+                    </p>
+
+                    <div class="project-section">
+                        <h3>The Challenge</h3>
+                        <p>
+                            The Prepared Birth needed to pivot from full-service doula work to preparation-focused birth education services. The existing website didn't clearly communicate this shift, and the user experience needed refinement to better guide potential clients through service offerings and booking.
+                        </p>
+                        <p>
+                            Key challenges included:
+                        </p>
+                        <ul>
+                            <li>Repositioning the business from doula services to birth preparation and education</li>
+                            <li>Updating service agreements and pricing to reflect the new business model</li>
+                            <li>Improving form integration and user flow for service inquiries</li>
+                            <li>Maintaining the warm, trustworthy brand identity while modernizing the digital experience</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-section">
+                        <h3>Design Process</h3>
+                        <div class="process-grid">
+                            <div class="process-step">
+                                <div class="process-number">01</div>
+                                <h4>Discovery</h4>
+                                <p>Collaborated with the business owner to understand the service pivot, target audience needs, and desired positioning in the birth services market.</p>
+                            </div>
+                            <div class="process-step">
+                                <div class="process-number">02</div>
+                                <h4>Content Strategy</h4>
+                                <p>Restructured site content to clearly differentiate preparation services from traditional doula work, emphasizing education and empowerment.</p>
+                            </div>
+                            <div class="process-step">
+                                <div class="process-number">03</div>
+                                <h4>UX Design</h4>
+                                <p>Redesigned user flows for service discovery and booking, implementing Formspree integration for seamless inquiry submissions.</p>
+                            </div>
+                            <div class="process-step">
+                                <div class="process-number">04</div>
+                                <h4>Implementation</h4>
+                                <p>Developed and deployed updates with attention to accessibility, mobile responsiveness, and performance optimization.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="image-placeholder">
+                        <div class="image-placeholder-icon">🌿</div>
+                        <div class="image-placeholder-text">Add The Prepared Birth homepage and service pages screenshots here</div>
+                    </div>
+
+                    <div class="project-section">
+                        <h3>Key Features</h3>
+                        <ul>
+                            <li><strong>Service clarity:</strong> Redesigned service descriptions to clearly communicate the preparation-focused approach and set appropriate expectations</li>
+                            <li><strong>Streamlined booking:</strong> Integrated Formspree forms to simplify the inquiry and consultation booking process</li>
+                            <li><strong>Updated agreements:</strong> Rewrote and integrated service agreements that aligned with the new business model</li>
+                            <li><strong>Warm, accessible design:</strong> Maintained approachable aesthetics while improving readability and navigation</li>
+                        </ul>
+                    </div>
+
+                    <div class="image-placeholder">
+                        <div class="image-placeholder-icon">📝</div>
+                        <div class="image-placeholder-text">Add contact form or service detail screenshots here</div>
+                    </div>
+
+                    <div class="project-section">
+                        <h3>Outcome</h3>
+                        <p>
+                            The updated website successfully repositioned The Prepared Birth as a preparation-focused service, with clearer messaging and improved user experience. The streamlined booking process and updated service agreements better reflect the business's current offerings, making it easier for potential clients to understand and engage with the services.
+                        </p>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-label">Get In Touch</div>
+            <h2 class="section-title">Let's work together</h2>
+            <div class="contact-content">
+                <p class="contact-text">
+                    I'm currently seeking UI/UX design internship opportunities where I can contribute my design and development skills while continuing to grow as a designer. I'd love to hear from you.
+                </p>
+                <div class="contact-links">
+                    <a href="/cdn-cgi/l/email-protection#1d6d7c6f746e79687370746f782c245d7a707c7471337e7270" class="contact-link">Email</a>
+                    <a href="https://www.linkedin.com/in/paris-allkurti-591550252/" target="_blank" class="contact-link">LinkedIn</a>
+                    <a href="https://github.com/pdunmire-pcd" target="_blank" class="contact-link">GitHub</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Optional: Intersection Observer for fade-in animations (disabled by default)
+        // Uncomment to enable scroll-triggered animations
+        /*
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.classList.add('animate-on-scroll');
+            observer.observe(el);
+        });
+        */
+    </script>
+</body>
+</html>
